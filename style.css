@@ -81,11 +81,16 @@ button { font: inherit; color: inherit; }
 
 /* ---------- type ---------- */
 .display {
-  font: 700 clamp(54px, 7.6vw, 112px)/.88 var(--display);
+  font: 700 clamp(40px, 7vw, 108px)/.88 var(--display);
   text-transform: uppercase; margin: 0 0 22px; letter-spacing: -.02em;
-  overflow-wrap: break-word; min-width: 0;
+  white-space: nowrap; min-width: 0;
 }
-.display--page { font-size: clamp(52px, 8vw, 100px); margin: 52px 0 30px; }
+/* The hero title is sized from its own column, so "DEVELOPER" always fits on one line. */
+.hero__text { container-type: inline-size; min-width: 0; }
+@supports (font-size: 1cqi) {
+  .hero__text .display { font-size: min(108px, 15.5cqi); }
+}
+.display--page { font-size: clamp(44px, 8vw, 100px); margin: 52px 0 30px; }
 .h2 { font: 700 clamp(28px, 3.2vw, 38px)/1.1 var(--display); text-transform: uppercase; margin: 0; }
 .lede { font-size: clamp(16px, 1.6vw, 19px); margin: 0 0 24px; max-width: 34ch; }
 .lede--page { color: var(--ink-2); max-width: 58ch; }
@@ -195,7 +200,7 @@ button { font: inherit; color: inherit; }
 .row.row--info { box-shadow: none; background: transparent; border: 1px dashed var(--line); }
 .row--info .row__text span { color: var(--ink-2); font-weight: 500; }
 .row__text b { color: var(--ink); }
-.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .row { display: flex; align-items: center; gap: 16px; background: var(--surface); border-radius: 18px; padding: 14px 14px 14px 16px; box-shadow: var(--card-shadow); min-height: 74px; transition: transform .2s cubic-bezier(.2, .8, .2, 1.2); }
 .row:not(.row--info):hover { transform: translateX(4px); }
 .row__icon { flex: none; width: 46px; height: 46px; border-radius: 13px; background: var(--art-bg); color: var(--accent); display: grid; place-items: center; }
@@ -210,7 +215,7 @@ button { font: inherit; color: inherit; }
 .app-icon--x svg { width: 24px; height: 24px; }
 .row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
 .row__text strong { font: 700 17px/1.2 var(--display); text-transform: uppercase; }
-.row__text a, .row__text span { color: var(--accent); font-weight: 700; font-size: 15px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row__text a, .row__text span { display: block; color: var(--accent); font-weight: 700; font-size: 15px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row__text a:hover { text-decoration: underline; }
 .row__btn { flex: none; border: 0; cursor: pointer; text-decoration: none; font: 700 13px/1 var(--body); padding: 10px 14px; border-radius: 10px; background: var(--ink); color: var(--bg); transition: background-color .2s, color .2s; }
 .row__btn:hover { background: var(--accent); color: var(--on-accent); }
