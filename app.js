@@ -46,16 +46,31 @@
     fetch(PROXY + '/v1/games?universeIds=' + UNIVERSES.join(','))
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (res) {
-        var visits = 0, playing = 0;
+        var visits = 0, playing = 0, stats = {};
         (res.data || []).forEach(function (g) {
           visits += g.visits; playing += g.playing;
+          stats[g.id] = g;
           $$('[data-meta="' + g.id + '"]').forEach(function (el) { el.textContent = metaText(g.playing, g.visits); });
         });
         if (!visits) return;
+        sortGrids(stats);
         $$('[data-total="visits"]').forEach(function (el) { countTo(el, visits); });
         $$('[data-total="playing"]').forEach(function (el) { countTo(el, playing); });
       })
       .catch(function () { /* the snapshot numbers already on the page stay */ });
+  }
+
+  // Puts the games with the most players right now first (ties go to the one with more visits).
+  function sortGrids(stats) {
+    $$('[data-sort]').forEach(function (grid) {
+      var cards = Array.prototype.slice.call(grid.children);
+      cards.sort(function (a, b) {
+        var ga = stats[a.dataset.game] || { playing: 0, visits: 0 };
+        var gb = stats[b.dataset.game] || { playing: 0, visits: 0 };
+        return (gb.playing - ga.playing) || (gb.visits - ga.visits);
+      });
+      cards.forEach(function (c) { grid.appendChild(c); });
+    });
   }
 
   // ---------- hero thumbnail wall ----------

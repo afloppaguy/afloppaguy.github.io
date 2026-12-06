@@ -164,6 +164,8 @@ button { font: inherit; color: inherit; }
 .card__role { font-size: 14px; color: var(--ink-2); }
 .card__meta { font-size: 14px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
 .card__meta:empty { display: none; }
+/* Home shows only the top games; the order is set by live player counts in app.js. */
+.grid[data-limit="4"] > .card:nth-child(n+5) { display: none; }
 
 /* ---------- about ---------- */
 .about { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); column-gap: 72px; align-items: start; max-width: 1040px; margin-inline: auto; }
