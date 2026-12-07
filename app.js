@@ -119,10 +119,11 @@
     updateTopButton();
   }
 
-  // "Back to top" only shows when there is somewhere to scroll back up from.
+  // "Back to top" only shows when there is somewhere to scroll back up from; otherwise the Lapis logo shows.
   function updateTopButton() {
     var canScroll = document.documentElement.scrollHeight > window.innerHeight + 80;
     $$('[data-top]').forEach(function (b) { b.hidden = !canScroll; });
+    $$('[data-lapis]').forEach(function (l) { l.hidden = canScroll; }); // the Lapis logo takes its place on short pages
   }
 
   // ---------- clock ----------

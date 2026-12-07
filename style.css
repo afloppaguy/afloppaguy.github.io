@@ -288,6 +288,9 @@ button { font: inherit; color: inherit; }
 .soc svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .totop { justify-self: end; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--ink-2); font: 600 13px/1 var(--body); cursor: pointer; padding: 6px 0; }
 .totop:hover { color: var(--accent); }
+.foot-lapis { justify-self: end; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--logo-tile); border: 1px solid var(--line); transition: transform .2s; }
+.foot-lapis:hover { transform: translateY(-2px); }
+.foot-lapis img { width: 22px; height: 22px; }
 .totop svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- page transition ---------- */
