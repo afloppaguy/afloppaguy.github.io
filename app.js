@@ -77,8 +77,9 @@
   function buildWall() {
     var wall = $('#wall');
     if (!wall) return;
-    for (var r = 0; r < 3; r++) {
-      var ids = UNIVERSES.slice(r * 2).concat(UNIVERSES.slice(0, r * 2));
+    for (var r = 0; r < 8; r++) {
+      var shift = (r * 3) % UNIVERSES.length;
+      var ids = UNIVERSES.slice(shift).concat(UNIVERSES.slice(0, shift));
       var imgs = ids.map(function (id) { return '<img src="assets/games/' + id + '.webp" alt="" loading="lazy" width="320" height="180">'; }).join('');
       var row = document.createElement('div');
       row.className = 'wall__row';
