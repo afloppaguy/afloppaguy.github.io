@@ -326,3 +326,7 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- 404 page ---------- */
+.lost { min-height: 60vh; padding-bottom: 60px; }
+.lost .lede { margin-bottom: 28px; }
