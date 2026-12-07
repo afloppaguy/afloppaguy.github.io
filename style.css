@@ -222,6 +222,14 @@ button { font: inherit; color: inherit; }
 .app-icon--discord svg { width: 30px; height: 30px; }
 .app-icon--x { background: var(--x-bg); color: var(--x-ink); }
 .app-icon--x svg { width: 24px; height: 24px; }
+.app-icon--clock { background: var(--x-bg); }
+.app-icon--clock svg { width: 44px; height: 44px; }
+.app-icon--clock .face { fill: var(--x-ink); }
+.app-icon--clock .ticks line { stroke: var(--x-bg); stroke-width: 1.6; stroke-linecap: round; }
+.app-icon--clock .hand { stroke: var(--x-bg); stroke-linecap: round; transition: transform .6s cubic-bezier(.2, .8, .2, 1.2); }
+.app-icon--clock .hand--h { stroke-width: 3; }
+.app-icon--clock .hand--m { stroke-width: 2.2; }
+.app-icon--clock .pin { fill: var(--accent); }
 .row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
 .row__text strong { font: 700 17px/1.2 var(--display); text-transform: uppercase; }
 .row__text a, .row__text span { display: block; color: var(--accent); font-weight: 700; font-size: 15px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

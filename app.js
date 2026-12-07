@@ -124,6 +124,10 @@
     var t = fmt.format(new Date());
     $('#clock').textContent = t;
     $$('[data-clock]').forEach(function (el) { el.textContent = t; });
+    // Point the clock icon's hands at the same local time.
+    var parts = t.split(':'), hr = Number(parts[0]), min = Number(parts[1]);
+    $$('[data-hand="h"]').forEach(function (el) { el.setAttribute('transform', 'rotate(' + ((hr % 12) * 30 + min * 0.5) + ' 24 24)'); });
+    $$('[data-hand="m"]').forEach(function (el) { el.setAttribute('transform', 'rotate(' + (min * 6) + ' 24 24)'); });
   }
 
   // ---------- theme ----------
