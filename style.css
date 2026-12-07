@@ -271,22 +271,14 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- footer ---------- */
-.site-foot { margin-top: 110px; background: var(--surface); border-top: 1px solid var(--line); border-radius: 32px 32px 0 0; }
-.site-foot__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 28px; padding: 40px 0 28px; }
-.site-foot__brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.site-foot__brand img { width: 52px; height: 52px; border-radius: 16px; background: var(--art-bg); flex: none; }
-.site-foot__brand strong { display: block; font: 700 20px/1.1 var(--display); }
-.site-foot__brand span { font-size: 13px; color: var(--ink-2); }
-.site-foot__links { display: flex; gap: 6px; padding: 6px; border-radius: 99px; background: var(--bg); border: 1px solid var(--line); }
-.site-foot__links a { font: 700 14px/1 var(--display); text-decoration: none; text-transform: uppercase; padding: 10px 16px; border-radius: 99px; transition: background-color .2s, color .2s; }
-.site-foot__links a:hover { background: var(--accent); color: var(--on-accent); }
-.site-foot__social { display: flex; gap: 10px; justify-content: flex-end; }
-.soc { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; transition: transform .2s cubic-bezier(.2, .8, .2, 1.2), background-color .2s, color .2s; }
-.soc:hover { transform: translateY(-3px); background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-.soc svg { width: 20px; height: 20px; fill: currentColor; }
+.site-foot { margin-top: 110px; border-top: 1px solid var(--line); }
+.site-foot__row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 22px 0 28px; font-size: 13px; color: var(--ink-2); }
+.site-foot__social { display: flex; gap: 4px; }
+.soc { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: var(--ink-2); cursor: pointer; transition: color .2s, transform .2s; }
+.soc:hover { color: var(--accent); transform: translateY(-2px); }
+.soc svg { width: 18px; height: 18px; fill: currentColor; }
 .soc svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.site-foot__base { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 26px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
-.totop { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--ink-2); font: 600 13px/1 var(--body); cursor: pointer; padding: 6px 0; }
+.totop { justify-self: end; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--ink-2); font: 600 13px/1 var(--body); cursor: pointer; padding: 6px 0; }
 .totop:hover { color: var(--accent); }
 .totop svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -303,9 +295,6 @@ button { font: inherit; color: inherit; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
-  .site-foot__inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
-  .site-foot__brand { flex-direction: column; }
-  .site-foot__social { justify-content: center; }
   .hero__bg::after { background: linear-gradient(180deg, var(--hero-veil) 0%, var(--hero-veil) 60%, var(--hero-veil-2)); }
   .contact { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .contact__roblox { max-width: 320px; }
@@ -315,7 +304,8 @@ button { font: inherit; color: inherit; }
   .about__card { max-width: 360px; margin-top: 12px; }
 }
 @media (max-width: 640px) {
-  .site-foot__links a { padding: 9px 11px; font-size: 13px; }
+  .site-foot__row { grid-template-columns: auto auto; justify-content: space-between; }
+  .site-foot__social { grid-column: 1 / -1; grid-row: 1; justify-content: center; }
   .shape--dice, .shape--cube2, .shape--plus2 { display: none; }
   .clock { display: none; }
   .wall__row img { width: 220px; }
