@@ -116,6 +116,13 @@
     });
     document.title = 'afloppaguy';
     window.scrollTo(0, 0);
+    updateTopButton();
+  }
+
+  // "Back to top" only shows when there is somewhere to scroll back up from.
+  function updateTopButton() {
+    var canScroll = document.documentElement.scrollHeight > window.innerHeight + 80;
+    $$('[data-top]').forEach(function (b) { b.hidden = !canScroll; });
   }
 
   // ---------- clock ----------
@@ -189,6 +196,9 @@
     $$('[data-top]').forEach(function (b) { b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); }); });
     $$('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { copy(b.dataset.copy); }); });
 
+    updateTopButton();
+    window.addEventListener('resize', updateTopButton);
+    if ('ResizeObserver' in window) new ResizeObserver(updateTopButton).observe(document.body);
     var top = $('.top');
     window.addEventListener('scroll', function () { top.classList.toggle('is-scrolled', window.scrollY > 8); }, { passive: true });
   });
