@@ -173,7 +173,7 @@
     curtain = $('#curtain');
     // Old links like afloppaguy.com/#contact still work: they move to afloppaguy.com/contact.
     var old = location.hash.slice(1);
-    if (old === 'home' || PAGES['/' + old]) history.replaceState(null, '', old === 'home' ? '/' : '/' + old);
+    if (old && (old === 'home' || PAGES['/' + old])) history.replaceState(null, '', old === 'home' ? '/' : '/' + old);
     route();
     window.addEventListener('popstate', transitionTo);
     document.addEventListener('click', function (e) {

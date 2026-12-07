@@ -328,5 +328,6 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- 404 page ---------- */
-.lost { min-height: 60vh; padding-bottom: 60px; }
-.lost .lede { margin-bottom: 28px; }
+.lost { min-height: calc(100vh - 110px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 0 80px; }
+.lost .display--page { margin: 0 0 16px; }
+.lost .lede { margin: 0 auto 28px; }
