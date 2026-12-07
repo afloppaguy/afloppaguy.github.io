@@ -1,11 +1,8 @@
-/* afloppaguy portfolio: page switching, live Roblox numbers, clock, theme, music */
+/* afloppaguy portfolio: page switching, live Roblox numbers, clock, theme */
 (function () {
   'use strict';
 
   var TIMEZONE = 'Europe/Stockholm';
-  // To play your own track, put it in assets/ and set MUSIC_FILE, e.g. 'assets/music.mp3'.
-  var MUSIC_FILE = null;
-  var MUSIC_TITLE = 'Egg Hunt (lofi loop)';
   var REFRESH_MS = 60000;
   var PROXY = 'https://games.roproxy.com'; // mirror of games.roblox.com that browsers are allowed to call
 
@@ -80,7 +77,7 @@
     for (var r = 0; r < 8; r++) {
       var shift = (r * 3) % UNIVERSES.length;
       var ids = UNIVERSES.slice(shift).concat(UNIVERSES.slice(0, shift));
-      var imgs = ids.map(function (id) { return '<img src="assets/games/' + id + '.webp" alt="" loading="lazy" width="320" height="180">'; }).join('');
+      var imgs = ids.map(function (id) { return '<img src="/assets/games/' + id + '.webp" alt="" loading="lazy" width="320" height="180">'; }).join('');
       var row = document.createElement('div');
       row.className = 'wall__row';
       row.innerHTML = imgs + imgs; // two copies so the drift loops without a seam
@@ -89,7 +86,8 @@
   }
 
   // ---------- page switching ----------
-  var TITLES = { home: 1, work: 1, about: 1, contact: 1 }; // valid page names
+  var PAGES = { '/': 'home', '/work': 'work', '/about': 'about', '/contact': 'contact' };
+  function pageFromPath(path) { return PAGES[path.replace(/\.html$/, '').replace(/\/+$/, '') || '/'] || 'home'; }
   // Blue curtain that wipes over the page on load and between pages.
   var curtain, busy = false;
   var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -110,11 +108,10 @@
   }
 
   function route() {
-    var name = (location.hash || '#home').slice(1);
-    if (!TITLES[name]) name = 'home';
+    var name = pageFromPath(location.pathname);
     $$('.view').forEach(function (v) { v.hidden = v.dataset.view !== name; });
     $$('.nav a').forEach(function (a) {
-      if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page');
+      if (pageFromPath(a.getAttribute('href')) === name && a.getAttribute('href') !== '/') a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
     document.title = 'afloppaguy';
@@ -157,118 +154,26 @@
     else fail();
   }
 
-  // ---------- music ----------
-  // With no MUSIC_FILE, a short lofi loop is played with the Web Audio API, so there's no file to license.
-  var Music = (function () {
-    var ctx, master, bus, audioEl, timer, playing = false, step = 0, nextTime = 0, vol = 0.35;
-    var STEP = 60 / 80 / 4;
-    var CHORDS = [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]]; // Fmaj7 Em7 Dm7 Cmaj7
-    var BASS = [41, 40, 38, 36];
-    var MELODY = [
-      [72, 0, 0, 69, 0, 0, 67, 0, 69, 0, 0, 0, 64, 0, 0, 0],
-      [71, 0, 0, 67, 0, 64, 0, 0, 62, 0, 0, 0, 0, 0, 64, 0],
-      [69, 0, 0, 65, 0, 0, 64, 0, 62, 0, 60, 0, 0, 0, 0, 0],
-      [67, 0, 64, 0, 0, 60, 0, 0, 62, 0, 0, 64, 0, 0, 0, 0]
-    ];
-    function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-
-    function init() {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      master = ctx.createGain();
-      master.gain.value = vol * 0.6;
-      bus = ctx.createBiquadFilter();
-      bus.type = 'lowpass'; bus.frequency.value = 2400;
-      var conv = ctx.createConvolver(), len = ctx.sampleRate * 2, buf = ctx.createBuffer(2, len, ctx.sampleRate);
-      for (var c = 0; c < 2; c++) {
-        var d = buf.getChannelData(c);
-        for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
-      }
-      conv.buffer = buf;
-      var wet = ctx.createGain(); wet.gain.value = 0.28;
-      bus.connect(master); bus.connect(conv); conv.connect(wet); wet.connect(master);
-      master.connect(ctx.destination);
-    }
-    function note(freq, t, dur, type, gain) {
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = type; o.frequency.value = freq; o.detune.value = (Math.random() - 0.5) * 8;
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(gain, t + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.05);
-    }
-    function noise(t, dur, freq, gain, type) {
-      var len = Math.floor(ctx.sampleRate * dur), b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
-      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-      var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      s.buffer = b; f.type = type; f.frequency.value = freq;
-      g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      s.connect(f); f.connect(g); g.connect(bus); s.start(t);
-    }
-    function kick(t) {
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.18);
-      g.gain.setValueAtTime(0.55, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
-      o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.4);
-    }
-    function schedule() {
-      while (nextTime < ctx.currentTime + 0.15) {
-        var bar = Math.floor(step / 16) % 4, s = step % 16, t = nextTime + ((s % 2) ? STEP * 0.18 : 0);
-        if (s === 0 || s === 10) CHORDS[bar].forEach(function (m) { note(hz(m), t, 1.8, 'triangle', 0.045); note(hz(m + 12), t, 1.2, 'sine', 0.018); });
-        if (s === 0 || s === 8) note(hz(BASS[bar] - 12), t, 0.9, 'sine', 0.22);
-        if (MELODY[bar][s] && Math.floor(step / 64) % 2 === 1) note(hz(MELODY[bar][s]), t, 0.9, 'square', 0.022);
-        if (s === 0 || s === 7 || s === 10) kick(t);
-        if (s === 4 || s === 12) noise(t, 0.18, 1800, 0.12, 'bandpass');
-        if (s % 2 === 0) noise(t, 0.05, 7000, s % 4 === 2 ? 0.05 : 0.03, 'highpass');
-        nextTime += STEP; step++;
-      }
-    }
-    return {
-      start: function () {
-        if (MUSIC_FILE) {
-          if (!audioEl) { audioEl = new Audio(MUSIC_FILE); audioEl.loop = true; }
-          audioEl.volume = vol; audioEl.play();
-        } else {
-          if (!ctx) init();
-          ctx.resume();
-          nextTime = ctx.currentTime + 0.05;
-          timer = setInterval(schedule, 25);
-        }
-        playing = true;
-      },
-      stop: function () {
-        if (audioEl) audioEl.pause();
-        if (ctx) { clearInterval(timer); ctx.suspend(); }
-        playing = false;
-      },
-      setVolume: function (v) {
-        vol = v;
-        if (audioEl) audioEl.volume = v;
-        if (master) master.gain.setTargetAtTime(v * 0.6, ctx.currentTime, 0.05);
-      },
-      isPlaying: function () { return playing; }
-    };
-  })();
-
-  var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
-  var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg>';
-  function toggleMusic() {
-    if (Music.isPlaying()) Music.stop(); else Music.start();
-    var on = Music.isPlaying(), label = on ? 'Pause music' : 'Play music';
-    $('#musicBtn').setAttribute('aria-pressed', String(on));
-    $('#musicBtn').setAttribute('aria-label', label);
-    $('#player').hidden = false;
-    $('#playerToggle').innerHTML = on ? ICON_PAUSE : ICON_PLAY;
-    $('#playerToggle').setAttribute('aria-label', label);
-  }
-
   // ---------- start ----------
   document.addEventListener('DOMContentLoaded', function () {
-    $('#trackTitle').textContent = MUSIC_TITLE;
     $('#year').textContent = new Date().getFullYear();
     buildWall();
     curtain = $('#curtain');
+    // Old links like afloppaguy.com/#contact still work: they move to afloppaguy.com/contact.
+    var old = location.hash.slice(1);
+    if (old === 'home' || PAGES['/' + old]) history.replaceState(null, '', old === 'home' ? '/' : '/' + old);
     route();
-    window.addEventListener('hashchange', transitionTo);
+    window.addEventListener('popstate', transitionTo);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="/"]');
+      if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      var path = a.getAttribute('href');
+      if (!PAGES[path.replace(/\/+$/, '') || '/']) return;
+      e.preventDefault();
+      if (pageFromPath(path) === pageFromPath(location.pathname)) { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); return; }
+      history.pushState(null, '', path);
+      transitionTo();
+    });
     var fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
     Promise.all([fontsReady, new Promise(function (r) { setTimeout(r, reduceMotion ? 0 : 450); })]).then(reveal);
     refreshNumbers();
@@ -277,9 +182,7 @@
     syncThemeLabel();
 
     $('#themeBtn').addEventListener('click', toggleTheme);
-    $('#musicBtn').addEventListener('click', toggleMusic);
-    $('#playerToggle').addEventListener('click', toggleMusic);
-    $('#volume').addEventListener('input', function (e) { Music.setVolume(e.target.value / 100); });
+    $$('[data-top]').forEach(function (b) { b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); }); });
     $$('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { copy(b.dataset.copy); }); });
 
     var top = $('.top');

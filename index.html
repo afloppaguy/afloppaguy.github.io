@@ -35,13 +35,13 @@
     "sameAs": ["https://www.roblox.com/users/532837911/profile", "https://x.com/afloppaguy"]
   }
   </script>
-  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="/style.css?v=21">
   <script>
     (function () {
       var t = localStorage.getItem('theme');
@@ -54,26 +54,33 @@
   </script>
 </head>
 <body>
+  <div class="shapes" aria-hidden="true">
+    <svg class="shape shape--cube" viewBox="0 0 100 100"><path d="M50 8 88 29v42L50 92 12 71V29Z"/><path d="M12 29l38 21 38-21M50 50v42"/></svg>
+    <svg class="shape shape--stud" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="22"/></svg>
+    <svg class="shape shape--dice" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="20"/><circle class="dot" cx="32" cy="32" r="7"/><circle class="dot" cx="50" cy="50" r="7"/><circle class="dot" cx="68" cy="68" r="7"/></svg>
+    <svg class="shape shape--plus" viewBox="0 0 100 100"><path d="M50 14v72M14 50h72"/></svg>
+    <svg class="shape shape--cube2" viewBox="0 0 100 100"><path d="M50 8 88 29v42L50 92 12 71V29Z"/><path d="M12 29l38 21 38-21M50 50v42"/></svg>
+    <svg class="shape shape--stud2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="22"/></svg>
+    <svg class="shape shape--plus2" viewBox="0 0 100 100"><path d="M50 14v72M14 50h72"/></svg>
+    <svg class="shape shape--dice2" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="20"/><circle class="dot" cx="32" cy="32" r="7"/><circle class="dot" cx="68" cy="32" r="7"/><circle class="dot" cx="32" cy="68" r="7"/><circle class="dot" cx="68" cy="68" r="7"/></svg>
+  </div>
   <div class="curtain is-covering" id="curtain" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
     <div class="top__row wrap">
-      <a class="logo" href="#home">afloppaguy</a>
+      <a class="logo" href="/">afloppaguy</a>
       <div class="top__tools">
         <span class="clock">For me, it's <b id="clock">--:--</b></span>
-        <button class="icon-btn" id="musicBtn" type="button" aria-label="Play music" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        </button>
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" class="fill"/></svg>
         </button>
       </div>
     </div>
     <nav class="nav wrap" aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="/work">Work</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
     </nav>
   </header>
 
@@ -87,16 +94,16 @@
             <h1 class="display">Roblox<br>developer</h1>
             <p class="lede">I make Roblox games and the code that runs them.</p>
             <a class="studio" href="https://lapis.gg/" target="_blank" rel="noopener">
-              <img src="assets/lapis.webp" alt="" width="48" height="48">
+              <img src="/assets/lapis.webp" alt="" width="48" height="48">
               <span>Senior Gameplay Engineer at <b>Lapis Meta</b></span>
             </a>
             <div class="cta">
-              <a class="btn btn--primary" href="#work">See my games</a>
-              <a class="btn btn--ghost" href="#contact">Contact</a>
+              <a class="btn btn--primary" href="/work">See my games</a>
+              <a class="btn btn--ghost" href="/contact">Contact</a>
             </div>
           </div>
           <div class="hero__stage">
-            <img class="hero__avatar" src="assets/avatar.webp" alt="afloppaguy's Roblox avatar, in a suit with two floppas" width="432" height="698">
+            <img class="hero__avatar" src="/assets/avatar.webp" alt="afloppaguy's Roblox avatar, in a suit with two floppas" width="432" height="698">
           </div>
         </div>
       </div>
@@ -115,47 +122,47 @@
       <div class="section wrap">
         <div class="section__head">
           <h2 class="h2">Games</h2>
-          <a class="more" href="#work">All seven games</a>
+          <a class="more" href="/work">All seven games</a>
         </div>
         <div class="grid" data-sort data-limit="4">
           <a class="card" data-game="10776390140" href="https://www.roblox.com/games/106631931853437" target="_blank" rel="noopener">
-            <span class="card__thumb"><img src="assets/games/10776390140.webp" alt="+1 Baddie Evolution thumbnail" width="768" height="432" loading="lazy"><span class="card__tag">Solo</span></span>
+            <span class="card__thumb"><img src="/assets/games/10776390140.webp" alt="+1 Baddie Evolution thumbnail" width="768" height="432" loading="lazy"><span class="card__tag">Solo</span></span>
             <h3 class="card__title">+1 Baddie Evolution</h3>
             <span class="card__role">Code, UI and builds</span>
             <span class="card__meta" data-meta="10776390140">1.3M visits</span>
           </a>
           <a class="card" data-game="10263732883" href="https://www.roblox.com/games/139063887391814" target="_blank" rel="noopener">
-            <span class="card__thumb"><img src="assets/games/10263732883.webp" alt="Tycoon But One Dropper 2 thumbnail" width="768" height="432" loading="lazy"></span>
+            <span class="card__thumb"><img src="/assets/games/10263732883.webp" alt="Tycoon But One Dropper 2 thumbnail" width="768" height="432" loading="lazy"></span>
             <h3 class="card__title">Tycoon But One Dropper 2</h3>
             <span class="card__role">Scripter and UI</span>
             <span class="card__meta" data-meta="10263732883">9.7M visits</span>
           </a>
           <a class="card" data-game="10763764817" href="https://www.roblox.com/games/109203247742910" target="_blank" rel="noopener">
-            <span class="card__thumb"><img src="assets/games/10763764817.webp" alt="Swing For Eggs thumbnail" width="768" height="432" loading="lazy"></span>
+            <span class="card__thumb"><img src="/assets/games/10763764817.webp" alt="Swing For Eggs thumbnail" width="768" height="432" loading="lazy"></span>
             <h3 class="card__title">Swing For Eggs</h3>
             <span class="card__role">Scripter</span>
             <span class="card__meta" data-meta="10763764817">49.1M visits</span>
           </a>
           <a class="card" data-game="10778265959" href="https://www.roblox.com/games/110342769615304" target="_blank" rel="noopener">
-            <span class="card__thumb"><img src="assets/games/10778265959.webp" alt="Throw An Egg thumbnail" width="768" height="432" loading="lazy"><span class="card__tag">Solo</span></span>
+            <span class="card__thumb"><img src="/assets/games/10778265959.webp" alt="Throw An Egg thumbnail" width="768" height="432" loading="lazy"><span class="card__tag">Solo</span></span>
             <h3 class="card__title">Throw An Egg</h3>
             <span class="card__role">Code, UI and builds</span>
             <span class="card__meta" data-meta="10778265959"></span>
           </a>
           <a class="card" data-game="10772719442" href="https://www.roblox.com/games/71801406444461" target="_blank" rel="noopener">
-            <span class="card__thumb"><img src="assets/games/10772719442.webp" alt="Smash Bottles thumbnail" width="768" height="432" loading="lazy"><span class="card__tag">Solo</span></span>
+            <span class="card__thumb"><img src="/assets/games/10772719442.webp" alt="Smash Bottles thumbnail" width="768" height="432" loading="lazy"><span class="card__tag">Solo</span></span>
             <h3 class="card__title">Smash Bottles</h3>
             <span class="card__role">2D pixel art: code, UI and art</span>
             <span class="card__meta" data-meta="10772719442">8K visits</span>
           </a>
           <a class="card" data-game="10776865672" href="https://www.roblox.com/games/126415424754732" target="_blank" rel="noopener">
-            <span class="card__thumb"><img src="assets/games/10776865672.webp" alt="Break A Dice thumbnail" width="768" height="432" loading="lazy"><span class="card__tag">Solo</span></span>
+            <span class="card__thumb"><img src="/assets/games/10776865672.webp" alt="Break A Dice thumbnail" width="768" height="432" loading="lazy"><span class="card__tag">Solo</span></span>
             <h3 class="card__title">Break A Dice</h3>
             <span class="card__role">2D pixel art: code, UI and art</span>
             <span class="card__meta" data-meta="10776865672"></span>
           </a>
           <a class="card" data-game="10780794209" href="https://www.roblox.com/games/86961986295899" target="_blank" rel="noopener">
-            <span class="card__thumb"><img src="assets/games/10780794209.webp" alt="My Cake Factory thumbnail" width="768" height="432" loading="lazy"><span class="card__tag">Solo</span></span>
+            <span class="card__thumb"><img src="/assets/games/10780794209.webp" alt="My Cake Factory thumbnail" width="768" height="432" loading="lazy"><span class="card__tag">Solo</span></span>
             <h3 class="card__title">My Cake Factory</h3>
             <span class="card__role">Code, UI and builds</span>
             <span class="card__meta" data-meta="10780794209"></span>
@@ -174,13 +181,13 @@
         </div>
         <div class="grid" data-sort>
           <a class="card" data-game="10263732883" href="https://www.roblox.com/games/139063887391814" target="_blank" rel="noopener">
-            <span class="card__thumb"><img src="assets/games/10263732883.webp" alt="Tycoon But One Dropper 2 thumbnail" width="768" height="432" loading="lazy"></span>
+            <span class="card__thumb"><img src="/assets/games/10263732883.webp" alt="Tycoon But One Dropper 2 thumbnail" width="768" height="432" loading="lazy"></span>
             <h3 class="card__title">Tycoon But One Dropper 2</h3>
             <span class="card__role">Scripter and UI</span>
             <span class="card__meta" data-meta="10263732883">9.7M visits</span>
           </a>
           <a class="card" data-game="10763764817" href="https://www.roblox.com/games/109203247742910" target="_blank" rel="noopener">
-            <span class="card__thumb"><img src="assets/games/10763764817.webp" alt="Swing For Eggs thumbnail" width="768" height="432" loading="lazy"></span>
+            <span class="card__thumb"><img src="/assets/games/10763764817.webp" alt="Swing For Eggs thumbnail" width="768" height="432" loading="lazy"></span>
             <h3 class="card__title">Swing For Eggs</h3>
             <span class="card__role">Scripter</span>
             <span class="card__meta" data-meta="10763764817">49.1M visits</span>
@@ -193,31 +200,31 @@
         </div>
         <div class="grid" data-sort>
           <a class="card" data-game="10776390140" href="https://www.roblox.com/games/106631931853437" target="_blank" rel="noopener">
-            <span class="card__thumb"><img src="assets/games/10776390140.webp" alt="+1 Baddie Evolution thumbnail" width="768" height="432" loading="lazy"></span>
+            <span class="card__thumb"><img src="/assets/games/10776390140.webp" alt="+1 Baddie Evolution thumbnail" width="768" height="432" loading="lazy"></span>
             <h3 class="card__title">+1 Baddie Evolution</h3>
             <span class="card__role">Code, UI and builds</span>
             <span class="card__meta" data-meta="10776390140">1.3M visits</span>
           </a>
           <a class="card" data-game="10778265959" href="https://www.roblox.com/games/110342769615304" target="_blank" rel="noopener">
-            <span class="card__thumb"><img src="assets/games/10778265959.webp" alt="Throw An Egg thumbnail" width="768" height="432" loading="lazy"></span>
+            <span class="card__thumb"><img src="/assets/games/10778265959.webp" alt="Throw An Egg thumbnail" width="768" height="432" loading="lazy"></span>
             <h3 class="card__title">Throw An Egg</h3>
             <span class="card__role">Code, UI and builds</span>
             <span class="card__meta" data-meta="10778265959"></span>
           </a>
           <a class="card" data-game="10772719442" href="https://www.roblox.com/games/71801406444461" target="_blank" rel="noopener">
-            <span class="card__thumb"><img src="assets/games/10772719442.webp" alt="Smash Bottles thumbnail" width="768" height="432" loading="lazy"></span>
+            <span class="card__thumb"><img src="/assets/games/10772719442.webp" alt="Smash Bottles thumbnail" width="768" height="432" loading="lazy"></span>
             <h3 class="card__title">Smash Bottles</h3>
             <span class="card__role">2D pixel art: code, UI and art</span>
             <span class="card__meta" data-meta="10772719442">8K visits</span>
           </a>
           <a class="card" data-game="10776865672" href="https://www.roblox.com/games/126415424754732" target="_blank" rel="noopener">
-            <span class="card__thumb"><img src="assets/games/10776865672.webp" alt="Break A Dice thumbnail" width="768" height="432" loading="lazy"></span>
+            <span class="card__thumb"><img src="/assets/games/10776865672.webp" alt="Break A Dice thumbnail" width="768" height="432" loading="lazy"></span>
             <h3 class="card__title">Break A Dice</h3>
             <span class="card__role">2D pixel art: code, UI and art</span>
             <span class="card__meta" data-meta="10776865672"></span>
           </a>
           <a class="card" data-game="10780794209" href="https://www.roblox.com/games/86961986295899" target="_blank" rel="noopener">
-            <span class="card__thumb"><img src="assets/games/10780794209.webp" alt="My Cake Factory thumbnail" width="768" height="432" loading="lazy"></span>
+            <span class="card__thumb"><img src="/assets/games/10780794209.webp" alt="My Cake Factory thumbnail" width="768" height="432" loading="lazy"></span>
             <h3 class="card__title">My Cake Factory</h3>
             <span class="card__role">Code, UI and builds</span>
             <span class="card__meta" data-meta="10780794209"></span>
@@ -233,14 +240,14 @@
           <h1 class="display display--page about__title">About</h1>
           <div class="about__card">
             <span class="pcard__pill about__pill">4+ years on Roblox</span>
-            <div class="about__art"><img src="assets/avatar.webp" alt="afloppaguy's Roblox avatar" width="432" height="698" loading="lazy"></div>
+            <div class="about__art"><img src="/assets/avatar.webp" alt="afloppaguy's Roblox avatar" width="432" height="698" loading="lazy"></div>
             <a class="about__link" href="https://www.roblox.com/users/532837911/profile" target="_blank" rel="noopener">Roblox profile
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           </div>
           <div class="about__info">
             <p class="about__lede">Roblox developer working on gameplay systems, UI and builds.</p>
             <a class="job" href="https://lapis.gg/" target="_blank" rel="noopener">
-              <img src="assets/lapis.webp" alt="" width="48" height="48">
+              <img src="/assets/lapis.webp" alt="" width="48" height="48">
               <span class="job__text"><small>Currently at <b>Lapis Meta</b></small><strong>Senior Gameplay Engineer</strong></span>
               <svg class="job__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
@@ -292,7 +299,7 @@
           <article class="pcard contact__roblox">
             <div class="pcard__art">
               <span class="pcard__pill">4+ years on Roblox</span>
-              <img class="pcard__avatar" src="assets/avatar.webp" alt="" width="432" height="698" loading="lazy">
+              <img class="pcard__avatar" src="/assets/avatar.webp" alt="" width="432" height="698" loading="lazy">
             </div>
             <div class="pcard__body">
               <h3 class="pcard__name">Roblox</h3>
@@ -306,22 +313,47 @@
     </section>
   </main>
 
-  <footer class="foot wrap">
-    <span>© <span id="year">2026</span> afloppaguy</span>
+  <footer class="site-foot">
+    <div class="site-foot__inner wrap">
+      <div class="site-foot__brand">
+        <img src="/assets/headshot.webp" alt="" width="52" height="52" loading="lazy">
+        <div>
+          <strong>afloppaguy</strong>
+          <span>Senior Gameplay Engineer at Lapis Meta</span>
+        </div>
+      </div>
+      <nav class="site-foot__links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/work">Work</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </nav>
+      <div class="site-foot__social">
+        <a class="soc" href="mailto:afloppaguydev@gmail.com" aria-label="Email afloppaguy">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="line"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+        </a>
+        <button class="soc" type="button" data-copy="afloppaguy" aria-label="Copy Discord username afloppaguy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
+        </button>
+        <a class="soc" href="https://x.com/afloppaguy" target="_blank" rel="noopener" aria-label="afloppaguy on X">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a class="soc" href="https://www.roblox.com/users/532837911/profile" target="_blank" rel="noopener" aria-label="afloppaguy on Roblox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.16 1 1 18.84 18.84 23 23 5.16Zm8.66 13.86-4.68-1.1 1.1-4.68 4.68 1.1Z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="site-foot__base wrap">
+      <span>© <span id="year">2026</span> afloppaguy</span>
+      <button class="totop" type="button" data-top>Back to top
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </button>
+    </div>
   </footer>
 
-  <div class="player" id="player" hidden>
-    <span class="player__title" id="trackTitle">Egg Hunt</span>
-    <label class="player__vol"><span>Volume</span>
-      <input type="range" id="volume" min="0" max="100" value="35">
-    </label>
-    <button class="player__btn" id="playerToggle" type="button" aria-label="Pause music">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-    </button>
-  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=9"></script>
+  <script src="/app.js?v=10"></script>
 </body>
 </html>

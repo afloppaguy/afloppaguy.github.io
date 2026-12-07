@@ -5,10 +5,12 @@ A static site with no build step. It's plain HTML, CSS and JS.
 ## Edit
 - **Games and roles:** the game cards are plain HTML in `index.html`. If you add a game, also add its universe ID to `UNIVERSES` in `app.js` so its live numbers update
 - **Timezone for the clock:** `TIMEZONE` in `app.js`
-- **Your own music:** put an mp3 at `assets/music.mp3` and set `MUSIC_FILE = 'assets/music.mp3'` in `app.js`
 - **Colours and fonts:** the `:root` tokens at the top of `style.css`
 
 Live player and visit counts come from Roblox through roproxy.com and refresh every 60 seconds. If that request fails, the snapshot numbers already written in `index.html` stay on the page.
+
+## Pages
+The site has clean URLs (`/work`, `/about`, `/contact`). After editing `index.html`, run `python tools/build-pages.py` to refresh `work.html`, `about.html` and `contact.html`.
 
 ## Preview locally
 ```
