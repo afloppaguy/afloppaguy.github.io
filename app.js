@@ -7,7 +7,7 @@
   var PROXY = 'https://games.roproxy.com'; // mirror of games.roblox.com that browsers are allowed to call
 
   // Universe IDs of every game on the site. The page already shows snapshot numbers; these get replaced live.
-  var UNIVERSES = [10763764817, 10263732883, 10776390140, 10778265959, 10772719442, 10776865672, 10780794209];
+  var UNIVERSES = [10763764817, 10263732883, 10776390140, 10778265959, 10772719442, 10776865672, 10780794209, 10787601993];
 
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -77,7 +77,7 @@
     for (var r = 0; r < 8; r++) {
       var shift = (r * 3) % UNIVERSES.length;
       var ids = UNIVERSES.slice(shift).concat(UNIVERSES.slice(0, shift));
-      var imgs = ids.map(function (id) { return '<img src="/assets/games/' + id + '.webp" alt="" loading="lazy" width="320" height="180">'; }).join('');
+      var imgs = ids.map(function (id) { return '<img src="/assets/games/' + id + '.webp?v=2" alt="" loading="lazy" width="320" height="180">'; }).join('');
       var row = document.createElement('div');
       row.className = 'wall__row';
       row.innerHTML = imgs + imgs; // two copies so the drift loops without a seam
